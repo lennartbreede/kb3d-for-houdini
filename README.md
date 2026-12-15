@@ -1,5 +1,10 @@
 # KitBash3D for Houdini
 
+> [!IMPORTANT]
+> **This project is archived and no longer maintained.** It was built in 2021 for Houdini 18.5, before KitBash3D supported Houdini directly. KitBash3D kits now ship as Houdini-native USD with MaterialX materials, made together with SideFX, and the [Cargo app](https://kitbash3d.com/pages/cargo) imports them straight into Solaris. See [Using Houdini with Cargo](https://help.kitbash3d.com/en/articles/8358198-using-houdini-with-cargo-workflows-integrations) to get started.
+>
+> The code stays available under the MIT license for anyone importing older FBX-only kits.
+
 ![KitBash3D for Houdini](static/kb3d-for-houdini-logo-256px-dark.png "Logo")
 
 ![Supported Houdini](https://img.shields.io/badge/houdini-18.5-orange)
