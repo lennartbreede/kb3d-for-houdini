@@ -113,7 +113,7 @@ To be completed.
 
 ## Contribute
 
-To add more kits to the auto-detection, please send an email to lennart.breede@gmail.com with the FBX file name, the scale when importing into Houdini and an example of it's name attribute.
+This project is archived and no longer takes contributions. To add more kits to the auto-detection, fork the repository and extend the kit list, scale exceptions and path exceptions in the KB3D Import SOP.
 
 ## Upcoming features
 
