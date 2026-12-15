@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 *.psd
 kb3d_old.py
+.amp/portals/*

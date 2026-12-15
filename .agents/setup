@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb for this repository. Houdini cannot run in an orb, so this
+# only ensures the tools agents use to read the repo and its .hdalc assets.
+set -euo pipefail
+
+step() { printf '\n==> %s\n' "$*"; }
+SECONDS=0
+
+step "Checking system tools"
+missing=()
+command -v python3 >/dev/null || missing+=(python3)
+command -v strings >/dev/null || missing+=(binutils)
+command -v file >/dev/null || missing+=(file)
+if ((${#missing[@]})); then
+  echo "Installing: ${missing[*]}"
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends "${missing[@]}"
+else
+  echo "All present"
+fi
+
+step "Writing orb agent guidance"
+guidance="$HOME/.config/amp/AGENTS.md"
+marker="<!-- kb3d-for-houdini orb notes -->"
+mkdir -p "$(dirname "$guidance")"
+if ! grep -Fqx "$marker" "$guidance" 2>/dev/null; then
+  cat >> "$guidance" <<'EOF'
+
+<!-- kb3d-for-houdini orb notes -->
+# kb3d-for-houdini in this orb
+
+- Houdini is not installed and cannot run here, so the assets and the shelf tool cannot be tested in this orb. The `hou` module does not exist.
+- The import logic lives in `otls/*.hdalc` (Houdini Indie digital assets). To read it, gunzip the embedded `Contents.gz` section (the first `\x1f\x8b\x08` offset in the file) with Python `zlib.decompressobj(31)`, then run `strings` on the result. Node parameters and VEX snippets appear as plain text.
+EOF
+fi
+
+echo
+echo "Setup finished in ${SECONDS}s"
